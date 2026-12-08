@@ -9,54 +9,47 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RotterRouteImport } from './routes/rotter'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as SiteRouteImport } from './routes/_site'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as SiteIndexRouteImport } from './routes/_site.index'
-import { Route as SiteTravelRequirementsRouteImport } from './routes/_site.travel-requirements'
-import { Route as SiteTermsRouteImport } from './routes/_site.terms'
-import { Route as SiteSitemapRouteImport } from './routes/_site.sitemap'
-import { Route as SiteServicesRouteImport } from './routes/_site.services'
-import { Route as SitePrivacyRouteImport } from './routes/_site.privacy'
-import { Route as SiteKosherDealsRouteImport } from './routes/_site.kosher-deals'
-import { Route as SiteInsuranceRouteImport } from './routes/_site.insurance'
-import { Route as SiteDealsRouteImport } from './routes/_site.deals'
-import { Route as SiteContactRouteImport } from './routes/_site.contact'
-import { Route as SiteAccessibilityRouteImport } from './routes/_site.accessibility'
-import { Route as AppTelegramRouteImport } from './routes/_app.telegram'
-import { Route as AppTasksRouteImport } from './routes/_app.tasks'
-import { Route as AppPaymentsRouteImport } from './routes/_app.payments'
-import { Route as AppManageDealsRouteImport } from './routes/_app.manage-deals'
-import { Route as AppLeadsRouteImport } from './routes/_app.leads'
-import { Route as AppIntakeRouteImport } from './routes/_app.intake'
-import { Route as AppImportRouteImport } from './routes/_app.import'
-import { Route as AppFlightsRouteImport } from './routes/_app.flights'
-import { Route as AppEmailIngestRouteImport } from './routes/_app.email-ingest'
-import { Route as AppDocumentsRouteImport } from './routes/_app.documents'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RotterRouteImport } from './routes/rotter'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
+import { Route as AppDocumentsRouteImport } from './routes/_app.documents'
+import { Route as AppEmailIngestRouteImport } from './routes/_app.email-ingest'
+import { Route as AppFlightsRouteImport } from './routes/_app.flights'
+import { Route as AppImportRouteImport } from './routes/_app.import'
+import { Route as AppIntakeRouteImport } from './routes/_app.intake'
+import { Route as AppLeadsRouteImport } from './routes/_app.leads'
+import { Route as AppManageDealsRouteImport } from './routes/_app.manage-deals'
+import { Route as AppPaymentsRouteImport } from './routes/_app.payments'
+import { Route as AppTasksRouteImport } from './routes/_app.tasks'
+import { Route as AppTelegramRouteImport } from './routes/_app.telegram'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
+import { Route as SiteAccessibilityRouteImport } from './routes/_site.accessibility'
+import { Route as SiteContactRouteImport } from './routes/_site.contact'
+import { Route as SiteDealsRouteImport } from './routes/_site.deals'
+import { Route as SiteInsuranceRouteImport } from './routes/_site.insurance'
+import { Route as SiteKosherDealsRouteImport } from './routes/_site.kosher-deals'
+import { Route as SitePrivacyRouteImport } from './routes/_site.privacy'
+import { Route as SiteServicesRouteImport } from './routes/_site.services'
+import { Route as SiteSitemapRouteImport } from './routes/_site.sitemap'
+import { Route as SiteTermsRouteImport } from './routes/_site.terms'
+import { Route as SiteTravelRequirementsRouteImport } from './routes/_site.travel-requirements'
 import { Route as AppCustomersIndexRouteImport } from './routes/_app.customers.index'
-import { Route as ApiPublicParseDealRouteImport } from './routes/api.public.parse-deal'
-import { Route as ApiPublicDealImageRouteImport } from './routes/api.public.deal-image'
 import { Route as AppCustomersIdRouteImport } from './routes/_app.customers.$id'
-import { Route as ApiPublicTelegramPollRouteImport } from './routes/api.public.telegram.poll'
+import { Route as ApiPublicDealImageRouteImport } from './routes/api.public.deal-image'
+import { Route as ApiPublicParseDealRouteImport } from './routes/api.public.parse-deal'
 import { Route as ApiPublicHooksSyncDealsRouteImport } from './routes/api.public.hooks.sync-deals'
+import { Route as ApiPublicTelegramPollRouteImport } from './routes/api.public.telegram.poll'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RotterRoute = RotterRouteImport.update({
-  id: '/rotter',
-  path: '/rotter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -64,112 +57,24 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SiteRoute = SiteRouteImport.update({
-  id: '/_site',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const RotterRoute = RotterRouteImport.update({
+  id: '/rotter',
+  path: '/rotter',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SiteIndexRoute = SiteIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SiteRoute,
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const SiteTravelRequirementsRoute = SiteTravelRequirementsRouteImport.update({
-  id: '/travel-requirements',
-  path: '/travel-requirements',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteTermsRoute = SiteTermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteSitemapRoute = SiteSitemapRouteImport.update({
-  id: '/sitemap',
-  path: '/sitemap',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteServicesRoute = SiteServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SitePrivacyRoute = SitePrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteKosherDealsRoute = SiteKosherDealsRouteImport.update({
-  id: '/kosher-deals',
-  path: '/kosher-deals',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteInsuranceRoute = SiteInsuranceRouteImport.update({
-  id: '/insurance',
-  path: '/insurance',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteDealsRoute = SiteDealsRouteImport.update({
-  id: '/deals',
-  path: '/deals',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteContactRoute = SiteContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => SiteRoute,
-} as any)
-const SiteAccessibilityRoute = SiteAccessibilityRouteImport.update({
-  id: '/accessibility',
-  path: '/accessibility',
-  getParentRoute: () => SiteRoute,
-} as any)
-const AppTelegramRoute = AppTelegramRouteImport.update({
-  id: '/telegram',
-  path: '/telegram',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppTasksRoute = AppTasksRouteImport.update({
-  id: '/tasks',
-  path: '/tasks',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPaymentsRoute = AppPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppManageDealsRoute = AppManageDealsRouteImport.update({
-  id: '/manage-deals',
-  path: '/manage-deals',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppLeadsRoute = AppLeadsRouteImport.update({
-  id: '/leads',
-  path: '/leads',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppIntakeRoute = AppIntakeRouteImport.update({
-  id: '/intake',
-  path: '/intake',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppImportRoute = AppImportRouteImport.update({
-  id: '/import',
-  path: '/import',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppFlightsRoute = AppFlightsRouteImport.update({
-  id: '/flights',
-  path: '/flights',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppEmailIngestRoute = AppEmailIngestRouteImport.update({
-  id: '/email-ingest',
-  path: '/email-ingest',
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDocumentsRoute = AppDocumentsRouteImport.update({
@@ -177,39 +82,134 @@ const AppDocumentsRoute = AppDocumentsRouteImport.update({
   path: '/documents',
   getParentRoute: () => AppRoute,
 } as any)
-const AppDashboardRoute = AppDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AppEmailIngestRoute = AppEmailIngestRouteImport.update({
+  id: '/email-ingest',
+  path: '/email-ingest',
   getParentRoute: () => AppRoute,
+} as any)
+const AppFlightsRoute = AppFlightsRouteImport.update({
+  id: '/flights',
+  path: '/flights',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppImportRoute = AppImportRouteImport.update({
+  id: '/import',
+  path: '/import',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIntakeRoute = AppIntakeRouteImport.update({
+  id: '/intake',
+  path: '/intake',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLeadsRoute = AppLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppManageDealsRoute = AppManageDealsRouteImport.update({
+  id: '/manage-deals',
+  path: '/manage-deals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPaymentsRoute = AppPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTasksRoute = AppTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTelegramRoute = AppTelegramRouteImport.update({
+  id: '/telegram',
+  path: '/telegram',
+  getParentRoute: () => AppRoute,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteAccessibilityRoute = SiteAccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteContactRoute = SiteContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteDealsRoute = SiteDealsRouteImport.update({
+  id: '/deals',
+  path: '/deals',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteInsuranceRoute = SiteInsuranceRouteImport.update({
+  id: '/insurance',
+  path: '/insurance',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteKosherDealsRoute = SiteKosherDealsRouteImport.update({
+  id: '/kosher-deals',
+  path: '/kosher-deals',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePrivacyRoute = SitePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteServicesRoute = SiteServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteSitemapRoute = SiteSitemapRouteImport.update({
+  id: '/sitemap',
+  path: '/sitemap',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTermsRoute = SiteTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTravelRequirementsRoute = SiteTravelRequirementsRouteImport.update({
+  id: '/travel-requirements',
+  path: '/travel-requirements',
+  getParentRoute: () => SiteRoute,
 } as any)
 const AppCustomersIndexRoute = AppCustomersIndexRouteImport.update({
   id: '/customers/',
   path: '/customers/',
   getParentRoute: () => AppRoute,
 } as any)
-const ApiPublicParseDealRoute = ApiPublicParseDealRouteImport.update({
-  id: '/api/public/parse-deal',
-  path: '/api/public/parse-deal',
-  getParentRoute: () => rootRouteImport,
+const AppCustomersIdRoute = AppCustomersIdRouteImport.update({
+  id: '/customers/$id',
+  path: '/customers/$id',
+  getParentRoute: () => AppRoute,
 } as any)
 const ApiPublicDealImageRoute = ApiPublicDealImageRouteImport.update({
   id: '/api/public/deal-image',
   path: '/api/public/deal-image',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppCustomersIdRoute = AppCustomersIdRouteImport.update({
-  id: '/customers/$id',
-  path: '/customers/$id',
-  getParentRoute: () => AppRoute,
-} as any)
-const ApiPublicTelegramPollRoute = ApiPublicTelegramPollRouteImport.update({
-  id: '/api/public/telegram/poll',
-  path: '/api/public/telegram/poll',
+const ApiPublicParseDealRoute = ApiPublicParseDealRouteImport.update({
+  id: '/api/public/parse-deal',
+  path: '/api/public/parse-deal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicHooksSyncDealsRoute = ApiPublicHooksSyncDealsRouteImport.update({
   id: '/api/public/hooks/sync-deals',
   path: '/api/public/hooks/sync-deals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTelegramPollRoute = ApiPublicTelegramPollRouteImport.update({
+  id: '/api/public/telegram/poll',
+  path: '/api/public/telegram/poll',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -440,32 +440,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rotter': {
-      id: '/rotter'
-      path: '/rotter'
-      fullPath: '/rotter'
-      preLoaderRoute: typeof RotterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_site': {
@@ -475,151 +454,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_site/': {
-      id: '/_site/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof SiteIndexRouteImport
-      parentRoute: typeof SiteRoute
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_site/travel-requirements': {
-      id: '/_site/travel-requirements'
-      path: '/travel-requirements'
-      fullPath: '/travel-requirements'
-      preLoaderRoute: typeof SiteTravelRequirementsRouteImport
-      parentRoute: typeof SiteRoute
+    '/rotter': {
+      id: '/rotter'
+      path: '/rotter'
+      fullPath: '/rotter'
+      preLoaderRoute: typeof RotterRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_site/terms': {
-      id: '/_site/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof SiteTermsRouteImport
-      parentRoute: typeof SiteRoute
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_site/sitemap': {
-      id: '/_site/sitemap'
-      path: '/sitemap'
-      fullPath: '/sitemap'
-      preLoaderRoute: typeof SiteSitemapRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/services': {
-      id: '/_site/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof SiteServicesRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/privacy': {
-      id: '/_site/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof SitePrivacyRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/kosher-deals': {
-      id: '/_site/kosher-deals'
-      path: '/kosher-deals'
-      fullPath: '/kosher-deals'
-      preLoaderRoute: typeof SiteKosherDealsRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/insurance': {
-      id: '/_site/insurance'
-      path: '/insurance'
-      fullPath: '/insurance'
-      preLoaderRoute: typeof SiteInsuranceRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/deals': {
-      id: '/_site/deals'
-      path: '/deals'
-      fullPath: '/deals'
-      preLoaderRoute: typeof SiteDealsRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/contact': {
-      id: '/_site/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof SiteContactRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_site/accessibility': {
-      id: '/_site/accessibility'
-      path: '/accessibility'
-      fullPath: '/accessibility'
-      preLoaderRoute: typeof SiteAccessibilityRouteImport
-      parentRoute: typeof SiteRoute
-    }
-    '/_app/telegram': {
-      id: '/_app/telegram'
-      path: '/telegram'
-      fullPath: '/telegram'
-      preLoaderRoute: typeof AppTelegramRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/tasks': {
-      id: '/_app/tasks'
-      path: '/tasks'
-      fullPath: '/tasks'
-      preLoaderRoute: typeof AppTasksRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/payments': {
-      id: '/_app/payments'
-      path: '/payments'
-      fullPath: '/payments'
-      preLoaderRoute: typeof AppPaymentsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/manage-deals': {
-      id: '/_app/manage-deals'
-      path: '/manage-deals'
-      fullPath: '/manage-deals'
-      preLoaderRoute: typeof AppManageDealsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/leads': {
-      id: '/_app/leads'
-      path: '/leads'
-      fullPath: '/leads'
-      preLoaderRoute: typeof AppLeadsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/intake': {
-      id: '/_app/intake'
-      path: '/intake'
-      fullPath: '/intake'
-      preLoaderRoute: typeof AppIntakeRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/import': {
-      id: '/_app/import'
-      path: '/import'
-      fullPath: '/import'
-      preLoaderRoute: typeof AppImportRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/flights': {
-      id: '/_app/flights'
-      path: '/flights'
-      fullPath: '/flights'
-      preLoaderRoute: typeof AppFlightsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/email-ingest': {
-      id: '/_app/email-ingest'
-      path: '/email-ingest'
-      fullPath: '/email-ingest'
-      preLoaderRoute: typeof AppEmailIngestRouteImport
+    '/_app/dashboard': {
+      id: '/_app/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/documents': {
@@ -629,12 +496,145 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDocumentsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/dashboard': {
-      id: '/_app/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AppDashboardRouteImport
+    '/_app/email-ingest': {
+      id: '/_app/email-ingest'
+      path: '/email-ingest'
+      fullPath: '/email-ingest'
+      preLoaderRoute: typeof AppEmailIngestRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_app/flights': {
+      id: '/_app/flights'
+      path: '/flights'
+      fullPath: '/flights'
+      preLoaderRoute: typeof AppFlightsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/import': {
+      id: '/_app/import'
+      path: '/import'
+      fullPath: '/import'
+      preLoaderRoute: typeof AppImportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/intake': {
+      id: '/_app/intake'
+      path: '/intake'
+      fullPath: '/intake'
+      preLoaderRoute: typeof AppIntakeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/leads': {
+      id: '/_app/leads'
+      path: '/leads'
+      fullPath: '/leads'
+      preLoaderRoute: typeof AppLeadsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/manage-deals': {
+      id: '/_app/manage-deals'
+      path: '/manage-deals'
+      fullPath: '/manage-deals'
+      preLoaderRoute: typeof AppManageDealsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/payments': {
+      id: '/_app/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof AppPaymentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/tasks': {
+      id: '/_app/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof AppTasksRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/telegram': {
+      id: '/_app/telegram'
+      path: '/telegram'
+      fullPath: '/telegram'
+      preLoaderRoute: typeof AppTelegramRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_site/': {
+      id: '/_site/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/accessibility': {
+      id: '/_site/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof SiteAccessibilityRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/contact': {
+      id: '/_site/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof SiteContactRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/deals': {
+      id: '/_site/deals'
+      path: '/deals'
+      fullPath: '/deals'
+      preLoaderRoute: typeof SiteDealsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/insurance': {
+      id: '/_site/insurance'
+      path: '/insurance'
+      fullPath: '/insurance'
+      preLoaderRoute: typeof SiteInsuranceRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/kosher-deals': {
+      id: '/_site/kosher-deals'
+      path: '/kosher-deals'
+      fullPath: '/kosher-deals'
+      preLoaderRoute: typeof SiteKosherDealsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/privacy': {
+      id: '/_site/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/services': {
+      id: '/_site/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof SiteServicesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/sitemap': {
+      id: '/_site/sitemap'
+      path: '/sitemap'
+      fullPath: '/sitemap'
+      preLoaderRoute: typeof SiteSitemapRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/terms': {
+      id: '/_site/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof SiteTermsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/travel-requirements': {
+      id: '/_site/travel-requirements'
+      path: '/travel-requirements'
+      fullPath: '/travel-requirements'
+      preLoaderRoute: typeof SiteTravelRequirementsRouteImport
+      parentRoute: typeof SiteRoute
     }
     '/_app/customers/': {
       id: '/_app/customers/'
@@ -643,12 +643,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCustomersIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/api/public/parse-deal': {
-      id: '/api/public/parse-deal'
-      path: '/api/public/parse-deal'
-      fullPath: '/api/public/parse-deal'
-      preLoaderRoute: typeof ApiPublicParseDealRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_app/customers/$id': {
+      id: '/_app/customers/$id'
+      path: '/customers/$id'
+      fullPath: '/customers/$id'
+      preLoaderRoute: typeof AppCustomersIdRouteImport
+      parentRoute: typeof AppRoute
     }
     '/api/public/deal-image': {
       id: '/api/public/deal-image'
@@ -657,18 +657,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDealImageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/customers/$id': {
-      id: '/_app/customers/$id'
-      path: '/customers/$id'
-      fullPath: '/customers/$id'
-      preLoaderRoute: typeof AppCustomersIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/api/public/telegram/poll': {
-      id: '/api/public/telegram/poll'
-      path: '/api/public/telegram/poll'
-      fullPath: '/api/public/telegram/poll'
-      preLoaderRoute: typeof ApiPublicTelegramPollRouteImport
+    '/api/public/parse-deal': {
+      id: '/api/public/parse-deal'
+      path: '/api/public/parse-deal'
+      fullPath: '/api/public/parse-deal'
+      preLoaderRoute: typeof ApiPublicParseDealRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/sync-deals': {
@@ -676,6 +669,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/hooks/sync-deals'
       fullPath: '/api/public/hooks/sync-deals'
       preLoaderRoute: typeof ApiPublicHooksSyncDealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/telegram/poll': {
+      id: '/api/public/telegram/poll'
+      path: '/api/public/telegram/poll'
+      fullPath: '/api/public/telegram/poll'
+      preLoaderRoute: typeof ApiPublicTelegramPollRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
