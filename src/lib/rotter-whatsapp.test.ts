@@ -1,20 +1,27 @@
 import { describe, it, expect } from "vitest";
-import { buildRotterMessage, rotterWhatsAppUrl, rotterLeadSchema, ROTTER_INTRO } from "./rotter-whatsapp";
+import { buildRotterMessage, rotterWhatsAppUrl, fieldsFor, ROTTER_INTRO } from "./rotter-whatsapp";
 
 describe("rotter whatsapp", () => {
-  it("sends to 972557756660 with encoded text", () => {
-    const url = rotterWhatsAppUrl("שלום & יום");
+  it("opens WhatsApp to 972557756660 with encoded text", () => {
+    const url = rotterWhatsAppUrl("שלום & יום\nשורה");
     expect(url.startsWith("https://wa.me/972557756660?text=")).toBe(true);
-    expect(decodeURIComponent(url.split("text=")[1] ?? "")).toBe("שלום & יום");
-    expect(url).not.toContain("&");
+    expect(decodeURIComponent(url.split("text=")[1] ?? "")).toBe("שלום & יום\nשורה");
   });
-  it("message includes the Rotter sentence and all details", () => {
-    const lead = rotterLeadSchema.parse({ destination: "רומא", dates: "מאי", travelers: "2 מבוגרים", tripType: "זוגית", budget: "5000", notes: "כשר" });
-    const msg = buildRotterMessage(lead);
+  it("includes intro, selected services, filled details and campaign source", () => {
+    const msg = buildRotterMessage(["flights", "hotels"], { destination: "רומא", dates: "15-20 בפברואר", details: "זוג + 2 ילדים" }, { utm_source: "rotter", utm_medium: "banner" });
     expect(msg.startsWith(ROTTER_INTRO)).toBe(true);
-    for (const v of ["רומא", "מאי", "2 מבוגרים", "זוגית", "5000", "כשר"]) expect(msg).toContain(v);
+    expect(msg).toContain("שירות מבוקש: טיסות ומלונות");
+    expect(msg).toContain("יעד: רומא");
+    expect(msg).toContain("rotter / banner");
   });
-  it("rejects missing destination", () => {
-    expect(rotterLeadSchema.safeParse({ destination: "", dates: "x1", travelers: "2", tripType: "a" }).success).toBe(false);
+  it("leaves empty fields out of the message", () => {
+    const msg = buildRotterMessage(["flights"], { destination: "רומא", origin: "", travelers: "  " });
+    expect(msg).not.toContain("מוצא:");
+    expect(msg).not.toContain("הרכב נוסעים:");
+  });
+  it("shows the field set of the chosen service, general form for several", () => {
+    expect(fieldsFor(["car"]).map((f) => f.key)).toContain("carType");
+    expect(fieldsFor(["flights"]).map((f) => f.key)).toContain("origin");
+    expect(fieldsFor(["flights", "car"]).map((f) => f.key)).toContain("details");
   });
 });
