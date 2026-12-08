@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-navy: var(--navy);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -43,6 +44,7 @@
 
 :root {
   --radius: 0.75rem;
+  --navy: oklch(0.2 0.05 260);
   /* GoldTus luxury palette: deep black #0B0B0B + classic gold #D4AF37 */
   --background: oklch(0.09 0 0);
   --foreground: oklch(0.98 0 0);

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RotterRouteImport } from './routes/rotter'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as SiteRouteImport } from './routes/_site'
@@ -46,6 +47,11 @@ import { Route as ApiPublicHooksSyncDealsRouteImport } from './routes/api.public
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RotterRoute = RotterRouteImport.update({
+  id: '/rotter',
+  path: '/rotter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rotter': typeof RotterRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AppDashboardRoute
   '/documents': typeof AppDocumentsRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rotter': typeof RotterRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AppDashboardRoute
   '/documents': typeof AppDocumentsRoute
@@ -279,6 +287,7 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rotter': typeof RotterRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/documents': typeof AppDocumentsRoute
@@ -315,6 +324,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/rotter'
     | '/sitemap.xml'
     | '/dashboard'
     | '/documents'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/rotter'
     | '/sitemap.xml'
     | '/dashboard'
     | '/documents'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/_site'
     | '/auth'
     | '/reset-password'
+    | '/rotter'
     | '/sitemap.xml'
     | '/_app/dashboard'
     | '/_app/documents'
@@ -418,6 +430,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RotterRoute: typeof RotterRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiPublicDealImageRoute: typeof ApiPublicDealImageRoute
   ApiPublicParseDealRoute: typeof ApiPublicParseDealRoute
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rotter': {
+      id: '/rotter'
+      path: '/rotter'
+      fullPath: '/rotter'
+      preLoaderRoute: typeof RotterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -730,6 +750,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RotterRoute: RotterRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiPublicDealImageRoute: ApiPublicDealImageRoute,
   ApiPublicParseDealRoute: ApiPublicParseDealRoute,
