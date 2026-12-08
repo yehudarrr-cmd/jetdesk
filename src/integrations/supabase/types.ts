@@ -32,6 +32,7 @@ export type Database = {
           total_price: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           booking_number?: string | null
@@ -84,6 +85,7 @@ export type Database = {
           return_datetime: string | null
           return_location: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           booking_status?: Database["public"]["Enums"]["booking_status"] | null
@@ -139,6 +141,7 @@ export type Database = {
           relation: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -178,6 +181,7 @@ export type Database = {
           owner_id: string
           source: Database["public"]["Enums"]["conversation_source"]
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -227,6 +231,7 @@ export type Database = {
           travel_start_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amount_paid?: number | null
@@ -299,6 +304,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           airline?: string | null
@@ -362,6 +368,7 @@ export type Database = {
           owner_id: string
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["document_category"] | null
           customer_id: string
@@ -410,6 +417,7 @@ export type Database = {
           subject: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -455,6 +463,7 @@ export type Database = {
           owner_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -495,6 +504,7 @@ export type Database = {
           ticket_status: Database["public"]["Enums"]["check_status"] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           airline?: string | null
           arrival_airport?: string | null
@@ -560,6 +570,7 @@ export type Database = {
           tier: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           airline: string
           created_at?: string
@@ -602,6 +613,7 @@ export type Database = {
           owner_id: string
           room_type: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           booking_status?: Database["public"]["Enums"]["booking_status"] | null
@@ -658,6 +670,7 @@ export type Database = {
           travel_start_date: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destination?: string | null
@@ -710,6 +723,7 @@ export type Database = {
           sex: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -763,6 +777,7 @@ export type Database = {
           payment_date: string
           payment_type: Database["public"]["Enums"]["payment_type"] | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           booking_id?: string | null
@@ -810,6 +825,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -850,6 +866,7 @@ export type Database = {
           update_offset: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: number
           update_offset?: number
@@ -873,6 +890,7 @@ export type Database = {
           pairing_code: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           chat_id: number
           created_at?: string
@@ -902,19 +920,20 @@ export type Database = {
           created_at: string
           error: string | null
           owner_id: string | null
-          raw_update: Json
+          raw_update: NonNullable<Json>
           reply_text: string | null
           status: string
           text: string | null
           update_id: number
         }
+        ComputedFields: never
         Insert: {
           ai_response?: Json | null
           chat_id: number
           created_at?: string
           error?: string | null
           owner_id?: string | null
-          raw_update: Json
+          raw_update: NonNullable<Json>
           reply_text?: string | null
           status?: string
           text?: string | null
@@ -926,7 +945,7 @@ export type Database = {
           created_at?: string
           error?: string | null
           owner_id?: string | null
-          raw_update?: Json
+          raw_update?: NonNullable<Json>
           reply_text?: string | null
           status?: string
           text?: string | null
@@ -942,6 +961,7 @@ export type Database = {
           owner_id: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -967,6 +987,7 @@ export type Database = {
           parsed_action: Json | null
           raw_message: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -1003,6 +1024,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id: string
@@ -1047,6 +1069,7 @@ export type Database = {
           supplier: string | null
           transfer_type: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -1094,6 +1117,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1160,12 +1184,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1189,11 +1213,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1214,11 +1238,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1239,11 +1263,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1256,11 +1280,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
