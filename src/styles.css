@@ -429,3 +429,14 @@
   100% { transform: translate3d(-18px,-40px,0); opacity: 0; }
 }
 .animate-lux-float { animation: lux-float 8s ease-in-out infinite; }
+
+/* /rotter: solid readable gold on mobile; desktop keeps the metallic gradient. */
+@media (max-width: 1023.98px) {
+  .rotter-gold-mobile {
+    background: none;
+    color: #e5c478;
+    -webkit-text-fill-color: #e5c478;
+    animation: none;
+    filter: none;
+  }
+}
