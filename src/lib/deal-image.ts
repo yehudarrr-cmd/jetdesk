@@ -188,9 +188,15 @@ export const safeDealImageUrl = (
   try {
     const parsed = new URL(clean);
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return fallback;
-    // Older records may still contain a flaky generated image. Replace those
-    // with the permanent destination photo instead of requesting them again.
-    if (parsed.hostname.toLowerCase() === "image.pollinations.ai") return fallback;
+    // Supplier hotlinks and older generated images can fail in the image proxy.
+    // Use the permanent destination photo immediately instead of showing an
+    // empty card while the browser waits for a third-party response.
+    if (
+      parsed.hostname.toLowerCase() === "image.pollinations.ai" ||
+      shouldProxyImage(parsed.hostname)
+    ) {
+      return fallback;
+    }
   } catch {
     return clean.startsWith("/") || clean.startsWith("data:") ? clean : fallback;
   }

@@ -14,6 +14,7 @@ import romeAsset from "@/assets/destination-rome.jpg.asset.json";
 import tiranaAsset from "@/assets/destination-tirana.jpg.asset.json";
 import warsawAsset from "@/assets/destination-warsaw.jpg.asset.json";
 import batumiImage from "@/assets/deals-batumi.jpg";
+import athensImage from "@/assets/deals-athens.jpg";
 import { generatedDestinationImageUrl, safeDealImageUrl } from "./deal-image";
 
 describe("deal destination images", () => {
@@ -46,11 +47,9 @@ describe("deal destination images", () => {
     );
   });
 
-  it("keeps a real supplier hotel photo instead of replacing it with a destination photo", () => {
+  it("uses a stable destination photo instead of a supplier image that depends on the proxy", () => {
     const supplierUrl = "https://cf.bstatic.com/xdata/images/hotel/max1024x768/373985702.jpg?x=1";
-    expect(safeDealImageUrl(supplierUrl, "אתונה", "יוון")).toBe(
-      `/api/public/deal-image?url=${encodeURIComponent(supplierUrl)}`,
-    );
+    expect(safeDealImageUrl(supplierUrl, "אתונה", "יוון")).toBe(athensImage);
   });
 
   it("replaces an old generated image URL with the permanent destination photo", () => {
