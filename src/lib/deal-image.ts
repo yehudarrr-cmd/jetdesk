@@ -4,87 +4,176 @@ import dealsBulgariaImage from "@/assets/deals-bulgaria.jpg";
 import dealsCyprusImage from "@/assets/deals-cyprus.jpg";
 import dealsGreeceIslandsImage from "@/assets/deals-greece-islands.jpg";
 import dealsTbilisiImage from "@/assets/deals-tbilisi.jpg";
+import amsterdamAsset from "@/assets/destination-amsterdam.jpg.asset.json";
+import ayiaNapaAsset from "@/assets/destination-ayia-napa.jpg.asset.json";
+import berlinAsset from "@/assets/destination-berlin.jpg.asset.json";
+import bucharestAsset from "@/assets/destination-bucharest.jpg.asset.json";
+import budapestAsset from "@/assets/destination-budapest.jpg.asset.json";
+import creteAsset from "@/assets/destination-crete.jpg.asset.json";
+import heraklionAsset from "@/assets/destination-heraklion.jpg.asset.json";
+import hersonissosAsset from "@/assets/destination-hersonissos.jpg.asset.json";
+import limassolAsset from "@/assets/destination-limassol.jpg.asset.json";
+import paphosAsset from "@/assets/destination-paphos.jpg.asset.json";
+import rhodesAsset from "@/assets/destination-rhodes.jpg.asset.json";
+import romeAsset from "@/assets/destination-rome.jpg.asset.json";
+import tiranaAsset from "@/assets/destination-tirana.jpg.asset.json";
+import warsawAsset from "@/assets/destination-warsaw.jpg.asset.json";
 
 const DEAL_IMAGE_PROXY = "/api/public/deal-image";
 
+const shouldProxyImage = (hostname: string) => {
+  const host = hostname.toLowerCase();
+  return (
+    host === "quotes.goldtus.com" ||
+    host === "goldtus.com" ||
+    host === "www.goldtus.com" ||
+    host.endsWith(".bstatic.com") ||
+    host.endsWith(".tripcdn.com")
+  );
+};
+
 export const dealImageUrl = (url?: string | null) => {
   const clean = url?.trim();
-  if (!clean || clean.startsWith("data:")) return clean || "";
+  if (!clean || clean.startsWith("data:") || clean.startsWith("/")) return clean || "";
   if (clean.startsWith(DEAL_IMAGE_PROXY)) return clean;
-  return `${DEAL_IMAGE_PROXY}?url=${encodeURIComponent(clean)}`;
+
+  try {
+    const parsed = new URL(clean);
+    if (shouldProxyImage(parsed.hostname)) {
+      return `${DEAL_IMAGE_PROXY}?url=${encodeURIComponent(clean)}`;
+    }
+  } catch {
+    return "";
+  }
+
+  return clean;
 };
 
-// Hebrew destination → English prompt for pollinations image generation.
-const DEST_TO_PROMPT: Record<string, string> = {
-  "רומא": "Rome Italy Colosseum sunset",
-  "מילאנו": "Milan Italy Duomo cathedral",
-  "ונציה": "Venice Italy canal gondola",
-  "נאפולי": "Naples Italy coastline",
-  "פראג": "Prague Czech old town Charles bridge",
-  "בודפשט": "Budapest Hungary parliament Danube",
-  "וינה": "Vienna Austria palace",
-  "ברלין": "Berlin Germany skyline",
-  "מינכן": "Munich Germany bavaria",
-  "פריז": "Paris France Eiffel tower",
-  "ניס": "Nice France French riviera beach",
-  "ברצלונה": "Barcelona Spain Sagrada Familia",
-  "מדריד": "Madrid Spain plaza",
-  "מיורקה": "Mallorca Spain beach cove",
-  "לונדון": "London England Tower Bridge",
-  "אמסטרדם": "Amsterdam Netherlands canals",
-  "איסטנבול": "Istanbul Turkey Bosphorus mosque",
-  "אנטליה": "Antalya Turkey beach resort",
-  "דובאי": "Dubai UAE skyline Burj Khalifa",
-  "בנגקוק": "Bangkok Thailand temple",
-  "פוקט": "Phuket Thailand tropical beach",
-  "באלי": "Bali Indonesia rice terraces beach",
-  "בוקרשט": "Bucharest Romania old town",
-  "סופיה": "Sofia Bulgaria cathedral",
-  "ורנה": "Varna Bulgaria black sea beach",
-  "ורשה": "Warsaw Poland old town",
-  "קרקוב": "Krakow Poland square",
-  "פאפוס": "Paphos Cyprus beach mediterranean",
-  "לרנקה": "Larnaca Cyprus seaside",
-  "לימסול": "Limassol Cyprus marina",
-  "איה נאפה": "Ayia Napa Cyprus beach",
-  "סלוניקי": "Thessaloniki Greece waterfront",
-  "רודוס": "Rhodes Greece old town beach",
-  "כרתים": "Crete Greece beach village",
-  "הרקליון": "Heraklion Crete Greece harbor",
-  "מיקונוס": "Mykonos Greece white houses windmill",
-  "סנטוריני": "Santorini Greece blue domes sunset",
-  "קורפו": "Corfu Greece coastline",
-  "בטומי": "Batumi Georgia black sea skyline",
-  "טביליסי": "Tbilisi Georgia old town",
-  "קוטאיסי": "Kutaisi Georgia",
+type DestinationKey =
+  | "amsterdam"
+  | "athens"
+  | "ayia-napa"
+  | "batumi"
+  | "berlin"
+  | "bucharest"
+  | "budapest"
+  | "burgas"
+  | "crete"
+  | "heraklion"
+  | "hersonissos"
+  | "limassol"
+  | "paphos"
+  | "rhodes"
+  | "rome"
+  | "tbilisi"
+  | "tirana"
+  | "warsaw";
+
+const DESTINATION_IMAGES: Record<DestinationKey, string> = {
+  amsterdam: amsterdamAsset.url,
+  athens: dealsAthensImage,
+  "ayia-napa": ayiaNapaAsset.url,
+  batumi: dealsBatumiImage,
+  berlin: berlinAsset.url,
+  bucharest: bucharestAsset.url,
+  budapest: budapestAsset.url,
+  burgas: dealsBulgariaImage,
+  crete: creteAsset.url,
+  heraklion: heraklionAsset.url,
+  hersonissos: hersonissosAsset.url,
+  limassol: limassolAsset.url,
+  paphos: paphosAsset.url,
+  rhodes: rhodesAsset.url,
+  rome: romeAsset.url,
+  tbilisi: dealsTbilisiImage,
+  tirana: tiranaAsset.url,
+  warsaw: warsawAsset.url,
 };
 
-const pollinationsImageUrl = (prompt: string) => {
-  const seed = Array.from(prompt).reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const q = encodeURIComponent(`${prompt}, travel photography, vibrant, cinematic, no text`);
-  return `https://image.pollinations.ai/prompt/${q}?width=1200&height=750&nologo=true&seed=${seed}`;
+// Deals arrive from more than one source, so the same destination can be saved
+// in Hebrew or English. Keep every spelling pointed at one stable local/CDN image.
+const DESTINATION_ALIASES: ReadonlyArray<readonly [string, DestinationKey]> = [
+  ["אמסטרדם", "amsterdam"],
+  ["amsterdam", "amsterdam"],
+  ["אתונה", "athens"],
+  ["athens", "athens"],
+  ["איה נאפה", "ayia-napa"],
+  ["ayia napa", "ayia-napa"],
+  ["באטומי", "batumi"],
+  ["בטומי", "batumi"],
+  ["batumi", "batumi"],
+  ["ברלין", "berlin"],
+  ["berlin", "berlin"],
+  ["בוקרשט", "bucharest"],
+  ["bucharest", "bucharest"],
+  ["בודפשט", "budapest"],
+  ["budapest", "budapest"],
+  ["בורגס", "burgas"],
+  ["burgas", "burgas"],
+  ["כרתים", "crete"],
+  ["crete", "crete"],
+  ["הרקליון", "heraklion"],
+  ["heraklion", "heraklion"],
+  ["הרסוניסוס", "hersonissos"],
+  ["חרסוניסוס", "hersonissos"],
+  ["hersonissos", "hersonissos"],
+  ["לימסול", "limassol"],
+  ["limassol", "limassol"],
+  ["פאפוס", "paphos"],
+  ["paphos", "paphos"],
+  ["רודוס", "rhodes"],
+  ["rhodes", "rhodes"],
+  ["רומא", "rome"],
+  ["rome", "rome"],
+  ["טביליסי", "tbilisi"],
+  ["tbilisi", "tbilisi"],
+  ["טירנה", "tirana"],
+  ["tirana", "tirana"],
+  ["ורשה", "warsaw"],
+  ["warsaw", "warsaw"],
+  ["הולנד", "amsterdam"],
+  ["netherlands", "amsterdam"],
+  ["רומניה", "bucharest"],
+  ["romania", "bucharest"],
+  ["הונגריה", "budapest"],
+  ["hungary", "budapest"],
+  ["בולגריה", "burgas"],
+  ["bulgaria", "burgas"],
+  ["יוון", "athens"],
+  ["greece", "athens"],
+  ["איטליה", "rome"],
+  ["italy", "rome"],
+  ["אלבניה", "tirana"],
+  ["albania", "tirana"],
+  ["פולין", "warsaw"],
+  ["poland", "warsaw"],
+  ["גרמניה", "berlin"],
+  ["germany", "berlin"],
+];
+
+const normalizePlace = (value?: string | null) =>
+  (value ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0591-\u05c7]/g, "")
+    .replace(/[^a-z\u05d0-\u05ea]+/g, " ")
+    .trim();
+
+const destinationKey = (value?: string | null) => {
+  const place = normalizePlace(value);
+  if (!place) return null;
+  return DESTINATION_ALIASES.find(([alias]) => place === alias || place.includes(alias))?.[1] ?? null;
 };
 
-// Always returns a LOCAL bundled image — used as a last-resort fallback that
-// is guaranteed to load. Picks the closest regional match.
+// Always returns a stable image. No runtime AI generation or third-party image
+// service is involved, so cards never depend on a slow generated placeholder.
 export const generatedDestinationImageUrl = (destination?: string | null, country?: string | null) => {
-  const text = `${destination ?? ""} ${country ?? ""}`;
-  if (/בטומי|באטומי/.test(text)) return dealsBatumiImage;
-  if (/טביליסי/.test(text)) return dealsTbilisiImage;
-  if (/בורגס|בולגריה/.test(text)) return dealsBulgariaImage;
-  if (/אתונה/.test(text)) return dealsAthensImage;
-  if (/פאפוס|איה נאפה|לימסול|לרנקה|קפריסין/.test(text)) return dealsCyprusImage;
+  const key = destinationKey(destination) ?? destinationKey(country);
+  if (key) return DESTINATION_IMAGES[key];
+  if (normalizePlace(country).includes("קפריסין") || normalizePlace(country).includes("cyprus")) {
+    return dealsCyprusImage;
+  }
   return dealsGreeceIslandsImage;
-};
-
-// Returns a destination-specific generated preview URL when we don't have a
-// real deal image. May be slow/flaky (external service), so callers MUST
-// also wire a local fallback via generatedDestinationImageUrl.
-const dynamicDestinationPreviewUrl = (destination?: string | null, country?: string | null) => {
-  const dest = (destination ?? "").trim();
-  if (!dest) return null;
-  const prompt = DEST_TO_PROMPT[dest] ?? `${dest} ${country ?? ""} travel destination landmark`;
-  return pollinationsImageUrl(prompt);
 };
 
 export const safeDealImageUrl = (
@@ -92,19 +181,19 @@ export const safeDealImageUrl = (
   destination?: string | null,
   country?: string | null,
 ) => {
+  const fallback = generatedDestinationImageUrl(destination, country);
   const clean = url?.trim();
-  if (!clean) {
-    return dynamicDestinationPreviewUrl(destination, country)
-      ?? generatedDestinationImageUrl(destination, country);
-  }
+  if (!clean) return fallback;
+
   try {
-    const host = new URL(clean).hostname.toLowerCase();
-    if (host.endsWith("bstatic.com") || host === "image.pollinations.ai") {
-      return dynamicDestinationPreviewUrl(destination, country)
-        ?? generatedDestinationImageUrl(destination, country);
-    }
+    const parsed = new URL(clean);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return fallback;
+    // Older records may still contain a flaky generated image. Replace those
+    // with the permanent destination photo instead of requesting them again.
+    if (parsed.hostname.toLowerCase() === "image.pollinations.ai") return fallback;
   } catch {
-    return generatedDestinationImageUrl(destination, country);
+    return clean.startsWith("/") || clean.startsWith("data:") ? clean : fallback;
   }
-  return dealImageUrl(clean);
+
+  return dealImageUrl(clean) || fallback;
 };
